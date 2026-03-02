@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traffic light</title>
+  </head>
+  <body>
+    <div class="btn-traffic">
+      <button onclick="glow('red')">red</button>
+      <button onclick="glow('yellow')">yellow</button>
+      <button onclick="glow('green')">green</button>
+    </div>
+
+    <div class="traffic">
+      <div class="light red"></div>
+      <div class="light yellow"></div>
+      <div class="light green"></div>
+    </div>
+  </body>
+
+  <script>
+    function glow(color) {
+      document.querySelector(".red").style.opacity = "0.3";
+      document.querySelector(".yellow").style.opacity = "0.3";
+      document.querySelector(".green").style.opacity = "0.3";
+      document.querySelector("." + color).style.opacity = "1";
+    }
+  </script>
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #b4b4b4;
+    }
+    .btn-traffic {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .btn-traffic button {
+      width: 80px;
+      height: 40px;
+      padding: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .traffic {
+      width: 130px;
+      height: 320px;
+      background-color: black;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .light {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      opacity: 0.3;
+      transition: 0.3s;
+    }
+    .red {
+      background-color: red;
+    }
+    .yellow {
+      background-color: yellow;
+    }
+    .green {
+      background-color: green;
+    }
+  </style>
+</html>
